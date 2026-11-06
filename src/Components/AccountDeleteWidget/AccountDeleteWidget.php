@@ -5,6 +5,7 @@ namespace Crm\UsersModule\Components\AccountDeleteWidget;
 use Crm\ApplicationModule\Models\User\DeleteUserData;
 use Crm\ApplicationModule\Models\Widget\BaseLazyWidget;
 use Crm\ApplicationModule\Models\Widget\LazyWidgetManager;
+use Crm\ApplicationModule\Models\Widget\PublicWidget;
 use Crm\UsersModule\Forms\UserDeleteFormFactory;
 use Nette\Forms\Form;
 use Nette\Localization\Translator;
@@ -13,6 +14,7 @@ use Nette\Security\User;
 /**
  * Account deletion section of the user settings page (password confirmed).
  */
+#[PublicWidget]
 class AccountDeleteWidget extends BaseLazyWidget
 {
     private string $templateName = 'account_delete_widget.latte';
