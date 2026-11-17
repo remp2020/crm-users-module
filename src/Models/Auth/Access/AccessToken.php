@@ -76,8 +76,23 @@ class AccessToken
             $this->accessTokensRepository->remove($token->token);
         }
 
-        $response->deleteCookie($this->cookieName, '/', $this->applicationRequest->getCookieDomain());
-        $response->deleteCookie('n_version', '/', $this->applicationRequest->getCookieDomain());
+        $this->deleteCookie($this->cookieName, $request, $response);
+        $this->deleteCookie('n_version', $request, $response);
+    }
+
+    // Must match attributes used in addUserToken()
+    private function deleteCookie(string $name, Request $request, Response $response): void
+    {
+        $response->setCookie(
+            $name,
+            '',
+            -1,
+            '/',
+            $this->applicationRequest->getCookieDomain(),
+            $request->isSecured(),
+            false,
+            $this->sameSiteFlag,
+        );
     }
 
     public function getToken(IRequest $request)
