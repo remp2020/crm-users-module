@@ -33,14 +33,19 @@ class Address implements Arrayable
     ) {
     }
 
+    /**
+     * Accepts row from `addresses` or `address_change_requests` (version of the address). Both share address columns.
+     */
     public static function fromActiveRow(ActiveRow $address): self
     {
         $country = $address->country
             ? Country::fromActiveRow($address->country)
             : null;
 
+        $isChangeRequest = $address->getTable()->getName() === 'address_change_requests';
+
         return new self(
-            id: $address->id,
+            id: $isChangeRequest ? $address->address_id : $address->id,
             type: $address->type,
             firstName: $address->first_name,
             lastName: $address->last_name,
@@ -54,7 +59,7 @@ class Address implements Arrayable
             companyId: $address->company_id,
             companyTaxId: $address->company_tax_id,
             companyVatId: $address->company_vat_id,
-            isDefault: (bool) $address->is_default,
+            isDefault: !$isChangeRequest && $address->is_default,
         );
     }
 
