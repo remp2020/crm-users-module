@@ -59,10 +59,12 @@ class UserGroupsRepositoryTest extends DatabaseTestCase
     {
         [$user, $group] = $this->createUserAndGroup();
         $this->userGroupsRepository->addToGroup($group, $user);
+        $this->userGroupsRepository->getTable()
+            ->where(['user_id' => $user->id, 'group_id' => $group->id])
+            ->update(['created_at' => new \DateTime('-1 hour')]);
         $firstCreatedAt = $this->fetchRawRow($user, $group)->created_at;
 
         $this->userGroupsRepository->removeFromGroup($group, $user);
-        sleep(1); // ensure created_at timestamp changes
         $result = $this->userGroupsRepository->addToGroup($group, $user);
 
         $this->assertTrue($result);
