@@ -79,6 +79,7 @@ use Crm\UsersModule\Components\UserMeta\UserMeta;
 use Crm\UsersModule\Components\UserPasswordChanges\UserPasswordChanges;
 use Crm\UsersModule\Components\UserSourceAccesses\UserSourceAccesses;
 use Crm\UsersModule\Components\UserTokens\UserTokens;
+use Crm\UsersModule\DataProviders\AddressChangeRequestsUserDataProvider;
 use Crm\UsersModule\DataProviders\AddressesUserDataProvider;
 use Crm\UsersModule\DataProviders\AdminUserGroupsUserDataProvider;
 use Crm\UsersModule\DataProviders\AutoLoginTokensUserDataProvider;
@@ -558,6 +559,9 @@ class UsersModule extends CrmModule
     {
         $dataRegistrator->addUserDataProvider($this->getInstance(BasicUserDataProvider::class), 10); // low priority; should be executed last
         $dataRegistrator->addUserDataProvider($this->getInstance(AddressesUserDataProvider::class));
+        // AddressChangeRequestsUserDataProvider has to have higher priority than AddressesUserDataProvider (so it
+        // runs first; AddressChangeRequestsRepository::userRequests() ignores requests of already removed addresses)
+        $dataRegistrator->addUserDataProvider($this->getInstance(AddressChangeRequestsUserDataProvider::class), 110);
         $dataRegistrator->addUserDataProvider($this->getInstance(AutoLoginTokensUserDataProvider::class));
         $dataRegistrator->addUserDataProvider($this->getInstance(UserMetaUserDataProvider::class));
         $dataRegistrator->addUserDataProvider($this->getInstance(UserStatsUserDataProvider::class));

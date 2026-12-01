@@ -180,6 +180,7 @@ services:
 	- Crm\UsersModule\Models\User\UnclaimedUser
 	- Crm\UsersModule\DataProviders\BasicUserDataProvider
 	- Crm\UsersModule\DataProviders\AddressesUserDataProvider
+	- Crm\UsersModule\DataProviders\AddressChangeRequestsUserDataProvider
 	- Crm\UsersModule\DataProviders\AdminUserGroupsUserDataProvider
 	- Crm\UsersModule\DataProviders\UserGroupsUserDataProvider
 	- Crm\UsersModule\DataProviders\AutoLoginTokensUserDataProvider
