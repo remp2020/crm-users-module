@@ -22,7 +22,6 @@ class AddressChangeRequestsRepository extends Repository
     public function __construct(
         Explorer $database,
         private readonly AddressesRepository $addressesRepository,
-        private readonly AddressesMetaRepository $addressesMetaRepository,
         private readonly Emitter $emitter,
         private readonly HermesEmitter $hermesEmitter,
     ) {
@@ -231,15 +230,6 @@ class AddressChangeRequestsRepository extends Repository
     final public function userRequests($userId)
     {
         return $this->all()->where('address_change_requests.user_id', $userId);
-    }
-
-    final public function deleteAll($userId)
-    {
-        foreach ($this->userRequests($userId) as $addressChange) {
-            $this->addressesMetaRepository->deleteByAddressChangeRequestId($addressChange->id);
-            $this->delete($addressChange);
-            $this->markAuditLogsForDelete($addressChange->getSignature());
-        }
     }
 
     final public function lastAcceptedForAddress($addressId)
