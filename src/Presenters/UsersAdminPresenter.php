@@ -29,6 +29,7 @@ use Crm\UsersModule\Repositories\UserActionsLogRepository;
 use Crm\UsersModule\Repositories\UsersRepository;
 use Nette\Application\Attributes\Persistent;
 use Nette\Application\BadRequestException;
+use Nette\Application\Responses\CallbackResponse;
 use Nette\Application\Responses\FileResponse;
 use Nette\Utils\DateTime;
 use Nette\Utils\Json;
@@ -463,12 +464,38 @@ class UsersAdminPresenter extends AdminPresenter
     /**
      * @admin-access-level read
      */
-    public function renderExport()
+    public function actionExport()
     {
         $this->getHttpResponse()->addHeader('Content-Type', 'application/csv');
         $this->getHttpResponse()->addHeader('Content-Disposition', 'attachment; filename=export.csv');
 
-        $this->template->users = $this->adminFilterFormData->getFilteredUsers()->limit(100000);
+        $response = new CallbackResponse(function () {
+            $output = fopen('php://output', 'w');
+            fwrite($output, "\u{FEFF}");
+            fputcsv($output, ['ID', 'created_at', 'email', 'first_name', 'last_name'], separator: ';', escape: '');
+
+            $lastId = PHP_INT_MAX;
+            do {
+                $users = $this->adminFilterFormData->getFilteredUsers()
+                    ->where('users.id < ?', $lastId)
+                    ->order('users.id DESC')
+                    ->limit(1000)
+                    ->fetchAll();
+
+                foreach ($users as $user) {
+                    fputcsv($output, [
+                        $user->id,
+                        $user->created_at->format('Y-m-d H:i:s'),
+                        $user->email,
+                    ], separator: ';', escape: '');
+                    $lastId = $user->id;
+                }
+            } while (count($users) > 0);
+
+            fclose($output);
+        });
+
+        $this->sendResponse($response);
     }
 
     protected function createComponentDetailWidget(DetailWidgetFactoryInterface $factory)
