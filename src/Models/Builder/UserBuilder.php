@@ -73,7 +73,6 @@ class UserBuilder extends Builder
         $this->set('ext_id', null);
         $this->set('uuid', Uuid::uuid4());
         $this->set('role', UsersRepository::ROLE_USER);
-        $this->set('invoice', false);
         $this->set('locale', $this->translator->getDefaultLocale());
         $this->set('registration_channel', UsersRepository::DEFAULT_REGISTRATION_CHANNEL);
         $this->setOption('add_user_token', true);
@@ -147,6 +146,9 @@ class UserBuilder extends Builder
         return $this->set('ext_id', $extId);
     }
 
+    /**
+     * @deprecated Users no longer have invoicing settings; an invoice address means the user wants an invoice.
+     */
     public function setInvoice($invoice)
     {
         return $this->set('invoice', $invoice);
@@ -193,6 +195,9 @@ class UserBuilder extends Builder
         return $this->set('referer', $referer);
     }
 
+    /**
+     * @deprecated Users no longer have invoicing settings; an invoice address means the user wants an invoice.
+     */
     public function setDisableAutoInvoice($disableAutoInvoice)
     {
         return $this->set('disable_auto_invoice', $disableAutoInvoice);

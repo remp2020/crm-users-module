@@ -243,7 +243,6 @@ admin:
         invoice_address: Számlázási cím
         add_address: Cím hozzáadása
         address_last_change: Utolsó módosítás
-        disabled_auto_invoice: Automatikus számla generálás kikapcsolva
         current_login: Jelenlegi bejelentkezés
         no_login: Nincs bejelentkezési bejegyzés
         personal_info: Személyes adatok

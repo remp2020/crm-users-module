@@ -248,7 +248,6 @@ admin:
         invoice_address: Invoice address
         add_address: Add address
         address_last_change: Last change
-        disabled_auto_invoice: Automatic invoice generation is disabled
         current_login: Current login
         no_login: No login record yet
         personal_info: Personal info

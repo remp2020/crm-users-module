@@ -45,7 +45,6 @@ class UsersPopulator extends AbstractPopulator
                 'created_at' => $this->faker->dateTimeBetween('-4 months'),
                 'updated_at' => $this->faker->dateTimeBetween('-4 months'),
                 'current_sign_in_ip' => $this->faker->boolean(5) ? null : $this->faker->ipv4,
-                'invoice' => random_int(1, 4) == 3 ? true : false,
                 'note' => random_int(1, 4) == 3 ? $this->faker->sentence : null,
             ];
             if ($this->faker->boolean(10)) {
