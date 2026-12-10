@@ -651,7 +651,7 @@ class UsersModule extends CrmModule
         $eventsStorage->register('user_meta', UserMetaEvent::class);
         $eventsStorage->register('user_reset_password', UserResetPasswordEvent::class);
         $eventsStorage->register('user_suspicious', UserSuspiciousEvent::class);
-        $eventsStorage->register('user_sign_in', UserSignInEvent::class);
+        $eventsStorage->register('user_sign_in', UserSignInEvent::class, true, 'User signed in');
         $eventsStorage->register('user_sign_out', UserSignOutEvent::class);
         $eventsStorage->register('user_updated', UserUpdatedEvent::class);
     }
